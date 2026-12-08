@@ -114,7 +114,7 @@ function mountIllustration(container,key,fallback,priority=false){
   if(priority)img.fetchPriority="high";
   img.onload=()=>container.replaceChildren(img);
   img.onerror=()=>{}; // keep the existing artwork if the new file is unavailable
-  img.src="illustrations/"+key+".webp";
+  img.src="illustrations/"+key+".webp?v=7";
 }
 mountIllustration($("hero-cartoon"),"shaadi",weddingArt.hero,true);
 for(const event of wedding.events){const card=document.createElement("article");card.className="event";card.style.setProperty("--accent",event.color);const icon=document.createElement("div");icon.className="symbol";icon.setAttribute("aria-hidden","true");icon.textContent=event.symbol;const title=document.createElement("h3");title.textContent=event.name;const date=document.createElement("p");date.className="eventdate";date.textContent=event.date;const description=document.createElement("p");description.textContent=event.description;const time=document.createElement("p");time.className="eventtime";time.textContent=event.time||"";const art=document.createElement("div");art.className="event-art";mountIllustration(art,event.art,weddingArt[event.art]);card.append(art,title,date,time,description);$("events").append(card);const label=document.createElement("label");const box=document.createElement("input");box.type="checkbox";box.name="events";box.value=event.name;label.append(box,document.createTextNode(event.name+" — "+event.date.replace(/^[^,]+, /,"")+(event.time==="Evening"?" (evening)":"")));$("event-choices").append(label)}
