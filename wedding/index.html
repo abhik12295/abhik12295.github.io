@@ -150,12 +150,12 @@ function mountIllustration(container,key,fallback,priority=false){
   const img=new Image();
   img.alt=key==="shaadi"?"Namita and Abhishek in ivory and red Indian wedding attire":key+" ceremony illustration of Namita and Abhishek";
   img.className="approved-illustration";
-  img.width=key==="shaadi"?600:365;img.height=key==="shaadi"?1053:652;
+  img.width=key==="shaadi"?650:key==="mehendi"?495:496;img.height=key==="shaadi"?1120:793;
   img.decoding="async";
   if(priority)img.fetchPriority="high";
   img.onload=()=>container.replaceChildren(img);
   img.onerror=()=>{}; // keep the existing artwork if the new file is unavailable
-  img.src="illustrations/"+key+".webp?v="+(key==="shaadi"?"15":"7");
+  img.src="illustrations/"+key+".webp?v=16";
 }
 mountIllustration($("hero-cartoon"),"shaadi",weddingArt.hero,true);
 for(const event of wedding.events){const card=document.createElement("article");card.className="event";card.style.setProperty("--accent",event.color);const icon=document.createElement("div");icon.className="symbol";icon.setAttribute("aria-hidden","true");icon.textContent=event.symbol;const title=document.createElement("h3");title.textContent=event.name;const date=document.createElement("p");date.className="eventdate";date.textContent=event.date;const description=document.createElement("p");description.textContent=event.description;const time=document.createElement("p");time.className="eventtime";time.textContent=event.time||"";const art=document.createElement("div");art.className="event-art";mountIllustration(art,event.art,weddingArt[event.art]);const info=document.createElement("div");info.className="event-info";const number=document.createElement("span");number.className="event-number";number.textContent="0"+(wedding.events.indexOf(event)+1)+" / CELEBRATIONS";info.append(number,title,date,time,description);card.append(art,info);$("events").append(card);}
